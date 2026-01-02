@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상품 목록</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .admin-header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-logo {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .header-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            background-color: transparent;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .header-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .header-btn.primary {
+            background-color: #4a90e2;
+            border-color: #4a90e2;
+        }
+
+        .header-btn.primary:hover {
+            background-color: #357abd;
+            border-color: #357abd;
+        }
+
+        .header-nav {
+            display: flex;
+            padding: 0 30px;
+            background-color: #34495e;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 15px 25px;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-bottom-color: #4a90e2;
+            color: #ffffff;
+        }
+
+        /* Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h1 {
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #4a90e2;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #357abd;
+        }
+
+        .board-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .board-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .board-table thead {
+            background-color: #f8f9fa;
+        }
+
+        .board-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        .board-table th.name {
+            width: 250px;
+        }
+
+        .board-table th.status {
+            width: 120px;
+            text-align: center;
+        }
+
+        .board-table th.category {
+            width: 150px;
+        }
+
+        .board-table th.price {
+            width: 150px;
+            text-align: right;
+        }
+
+        .board-table th.views {
+            width: 100px;
+            text-align: center;
+        }
+
+        .board-table th.actions {
+            width: 150px;
+            text-align: center;
+        }
+
+        .board-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #555;
+            vertical-align: middle;
+        }
+
+        .board-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .board-table td.name {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .board-table td.status {
+            text-align: center;
+        }
+
+        .board-table td.category {
+            color: #666;
+        }
+
+        .board-table td.price {
+            text-align: right;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .board-table td.views {
+            text-align: center;
+            color: #888;
+        }
+
+        .board-table td.actions {
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-badge.sale {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .status-badge.soldout {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+
+        .status-badge.stop {
+            background-color: #fff3e0;
+            color: #f57c00;
+        }
+
+        .price-amount {
+            color: #4a90e2;
+            font-size: 15px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            margin: 0 2px;
+        }
+
+        .action-btn.edit {
+            background-color: #95a5a6;
+            color: #ffffff;
+        }
+
+        .action-btn.edit:hover {
+            background-color: #7f8c8d;
+        }
+
+        .action-btn.delete {
+            background-color: #e74c3c;
+            color: #ffffff;
+        }
+
+        .action-btn.delete:hover {
+            background-color: #c0392b;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 30px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .pagination a:hover {
+            background-color: #4a90e2;
+            color: #ffffff;
+            border-color: #4a90e2;
+        }
+
+        .pagination .active {
+            background-color: #4a90e2;
+            color: #ffffff;
+            border-color: #4a90e2;
+            font-weight: 600;
+        }
+
+        .pagination .disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: #888;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-nav {
+                flex-wrap: wrap;
+                padding: 0;
+            }
+
+            .nav-link {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .board-table {
+                font-size: 12px;
+            }
+
+            .board-table th,
+            .board-table td {
+                padding: 10px 8px;
+            }
+
+            .board-table th.category,
+            .board-table td.category {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-top">
+            <a href="/admin/" class="header-logo">관리자 페이지</a>
+            <div class="header-actions">
+                <a href="/admin/settings.html" class="header-btn">설정</a>
+                <a href="/admin/login.html" class="header-btn primary">로그인</a>
+                <a href="/admin/logout.html" class="header-btn">로그아웃</a>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <div class="nav-item">
+                <a href="/admin/notice/list.html" class="nav-link">게시판</a>
+            </div>
+            <div class="nav-item">
+                <a href="/admin/product/list.html" class="nav-link active">상품관리</a>
+            </div>
+            <div class="nav-item">
+                <a href="/admin/payment/list.html" class="nav-link">결제관리</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1>상품 목록</h1>
+            <a href="regist.html" class="btn btn-primary">상품 등록</a>
+        </div>
+
+        <div class="board-container">
+            <table class="board-table">
+                <thead>
+                    <tr>
+                        <th class="name">상품명</th>
+                        <th class="status">판매 상태</th>
+                        <th class="category">카테고리</th>
+                        <th class="price">가격</th>
+                        <th class="views">조회수</th>
+                        <th class="actions">관리</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="name">스마트폰 갤럭시 S24</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">전자제품</td>
+                        <td class="price">
+                            <span class="price-amount">1,200,000원</span>
+                        </td>
+                        <td class="views">1,234</td>
+                        <td class="actions">
+                            <a href="modify.html?id=1" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">면 티셔츠 화이트</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">의류</td>
+                        <td class="price">
+                            <span class="price-amount">29,900원</span>
+                        </td>
+                        <td class="views">567</td>
+                        <td class="actions">
+                            <a href="modify.html?id=2" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">노트북 맥북 프로</td>
+                        <td class="status">
+                            <span class="status-badge soldout">품절</span>
+                        </td>
+                        <td class="category">전자제품</td>
+                        <td class="price">
+                            <span class="price-amount">2,500,000원</span>
+                        </td>
+                        <td class="views">3,456</td>
+                        <td class="actions">
+                            <a href="modify.html?id=3" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">책상 의자 세트</td>
+                        <td class="status">
+                            <span class="status-badge stop">판매중지</span>
+                        </td>
+                        <td class="category">가구</td>
+                        <td class="price">
+                            <span class="price-amount">189,000원</span>
+                        </td>
+                        <td class="views">234</td>
+                        <td class="actions">
+                            <a href="modify.html?id=4" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">프로그래밍 입문서</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">도서</td>
+                        <td class="price">
+                            <span class="price-amount">25,000원</span>
+                        </td>
+                        <td class="views">890</td>
+                        <td class="actions">
+                            <a href="modify.html?id=5" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">무선 이어폰</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">전자제품</td>
+                        <td class="price">
+                            <span class="price-amount">89,000원</span>
+                        </td>
+                        <td class="views">1,567</td>
+                        <td class="actions">
+                            <a href="modify.html?id=6" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">청바지 데님</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">의류</td>
+                        <td class="price">
+                            <span class="price-amount">59,900원</span>
+                        </td>
+                        <td class="views">456</td>
+                        <td class="actions">
+                            <a href="modify.html?id=7" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name">스탠드 조명</td>
+                        <td class="status">
+                            <span class="status-badge sale">판매중</span>
+                        </td>
+                        <td class="category">가구</td>
+                        <td class="price">
+                            <span class="price-amount">45,000원</span>
+                        </td>
+                        <td class="views">678</td>
+                        <td class="actions">
+                            <a href="modify.html?id=8" class="action-btn edit">수정</a>
+                            <a href="#" class="action-btn delete">삭제</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <a href="#" class="disabled">&laquo;</a>
+                <a href="#" class="disabled">&lt;</a>
+                <span class="active">1</span>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">&gt;</a>
+                <a href="#">&raquo;</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
